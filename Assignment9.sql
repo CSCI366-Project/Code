@@ -11,7 +11,7 @@ DROP TABLE IF EXISTS genres CASCADE;
 DROP TABLE IF EXISTS authors CASCADE;
 DROP TABLE IF EXISTS books CASCADE;
 DROP TABLE IF EXISTS users CASCADE;
-
+DROP TABLE IF EXISTS reservations CASCADE;
 
 -- 1. Tables
 
@@ -89,6 +89,25 @@ CREATE TABLE checkouts (
         CHECK (return_date IS NULL OR return_date >= checkout_date)
 );
 
+CREATE TABLE reservations (
+    reservation_id SERIAL PRIMARY KEY,
+    user_id INT NOT NULL,
+    book_id INT NOT NULL,
+    reservation_date DATE NOT NULL DEFAULT CURRENT_DATE,
+    status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+
+    CONSTRAINT fk_reservations_user
+        FOREIGN KEY (user_id) REFERENCES users (user_id)
+        ON DELETE RESTRICT ON UPDATE CASCADE,
+
+    CONSTRAINT fk_reservations_book
+        FOREIGN KEY (book_id) REFERENCES books (book_id)
+        ON DELETE RESTRICT ON UPDATE CASCADE,
+
+    CONSTRAINT chk_reservation_status
+        CHECK (status IN ('PENDING', 'FULFILLED', 'CANCELLED'))
+);
+
 -- 3. Indexes for Query 
 
 CREATE INDEX idx_books_title ON books (title);
@@ -97,7 +116,7 @@ CREATE INDEX idx_checkouts_user_id ON checkouts (user_id);
 CREATE INDEX idx_checkouts_book_id ON checkouts (book_id);
 CREATE INDEX idx_checkouts_due_date ON checkouts (due_date);
 CREATE INDEX idx_checkouts_active_loans ON checkouts (user_id, due_date) WHERE return_date IS NULL;
-
+CREATE INDEX idx_reservations_user_id ON reservations (user_id);
 
 -- 4. Views
 
@@ -228,3 +247,4 @@ INSERT INTO checkouts (user_id, book_id, checkout_date, due_date, return_date) V
 -- Active overdue checkouts (past due date; Carol > 30 days checked out for hold testing)
 (3, 2, '2026-10-15', '2026-11-15', NULL),
 (4, 3, '2026-11-01', '2026-12-01', NULL);
+
