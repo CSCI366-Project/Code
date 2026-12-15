@@ -33,7 +33,7 @@ public class GenreDAO {
         List<Genre> result = new ArrayList<>();
         String sql = "SELECT genre_id, genre_name FROM genres"
                 + (id == null ? "" : " WHERE genre_id = ?")
-                + " ORDER BY genre_name";
+                + " ORDER BY genre_id";
         try (PreparedStatement p = db.prepareStatement(sql)) {
             if (id != null) p.setInt(1, id);
             try (ResultSet r = p.executeQuery()) {
