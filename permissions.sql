@@ -1,5 +1,3 @@
--- Run once as the owner in a fresh test database after Assignment9.sql.
--- These group roles cannot log in. Grant one to each dedicated login.
 BEGIN;
 CREATE ROLE catalog_reader NOLOGIN;
 CREATE ROLE catalog_librarian NOLOGIN;
