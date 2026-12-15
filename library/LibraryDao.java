@@ -12,7 +12,7 @@ public class LibraryDao {
 
     public List<Book> getCatalogSummary() throws SQLException {
         String sql = "SELECT book_id, title, publisher, total_copies, available_copies, authors, genres " +
-                     "FROM book_catalog_summary_view ORDER BY title";
+                     "FROM book_catalog_summary_view ORDER BY book_id";
         List<Book> books = new ArrayList<>();
 
         try (Connection conn = DatabaseConnection.getConnection();
