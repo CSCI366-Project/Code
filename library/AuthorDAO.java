@@ -34,7 +34,7 @@ public class AuthorDAO {
         List<Author> result = new ArrayList<>();
         String sql = "SELECT author_id, first_name, last_name FROM authors"
                 + (id == null ? "" : " WHERE author_id = ?")
-                + " ORDER BY last_name, first_name";
+                + " ORDER BY author_id";
         try (PreparedStatement p = db.prepareStatement(sql)) {
             if (id != null) p.setInt(1, id);
             try (ResultSet r = p.executeQuery()) {
