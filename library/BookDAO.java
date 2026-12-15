@@ -20,7 +20,7 @@ public class BookDAO {
         String sql = "SELECT * FROM book_catalog_summary_view WHERE "
                 + "(strpos(lower(title), lower(?)) > 0 OR strpos(lower(authors), lower(?)) > 0 "
                 + "OR strpos(lower(genres), lower(?)) > 0) AND (NOT ? OR available_copies > 0) "
-                + "ORDER BY title, book_id";
+                + "ORDER BY book_id";
         List<Book> result = new ArrayList<>();
         try (PreparedStatement p = db.prepareStatement(sql)) {
             for (int i = 1; i <= 3; i++) p.setString(i, keyword.trim());
