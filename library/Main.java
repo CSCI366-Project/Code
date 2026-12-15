@@ -1,7 +1,6 @@
 
 package library;
 
-import java.sql.Date;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,7 +20,7 @@ public class Main {
         while (running) {
             System.out.println("\n=== Library System Menu ===");
             System.out.println("1. View Book Catalog Summary");
-            System.out.println("2. Add a New Book");
+            System.out.println("2. Book Management");
             System.out.println("3. Check Out Books");
             System.out.println("4. Return a Book");
             System.out.println("5. View Current Checkouts");
@@ -52,45 +51,9 @@ public class Main {
                     }
 
                     case "2": {
-                        System.out.print("Title: ");
-                        String title = scanner.nextLine().trim();
-
-                        System.out.print("Publisher: ");
-                        String publisher = scanner.nextLine().trim();
-
-                        if (title.isEmpty() || publisher.isEmpty()) {
-                            System.out.println("Title and publisher are required.");
-                            break;
-                        }
-
-                        System.out.print("Release Date (YYYY-MM-DD or blank): ");
-                        String dateInput = scanner.nextLine().trim();
-
-                        Date releaseDate = dateInput.isEmpty()
-                                ? null : Date.valueOf(dateInput);
-
-                        System.out.print("Description: ");
-                        String description = scanner.nextLine().trim();
-
-                        System.out.print("Total Copies: ");
-                        int totalCopies = Integer.parseInt(scanner.nextLine().trim());
-
-                        if (totalCopies < 0) {
-                            System.out.println("Total copies cannot be negative.");
-                            break;
-                        }
-
-                        boolean added = libraryDao.addBook(
-                                title, publisher, releaseDate,
-                                description, totalCopies
-                        );
-
-                        System.out.println(
-                                added ? "Book added!" : "Book was not added."
-                        );
+                        BookMenu.displayMenu(scanner);
                         break;
                     }
-
                     case "3": {
                         System.out.print("Enter User ID: ");
                         int userId = Integer.parseInt(scanner.nextLine().trim());
@@ -291,7 +254,7 @@ public class Main {
                 System.out.println("Invalid input: " + e.getMessage());
 
             } catch (SQLException e) {
-                System.out.println("Database error: " + e.getMessage());
+                System.out.println("Unable to complete the database operation.");
             }
         }
 
